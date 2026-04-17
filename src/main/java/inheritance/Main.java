@@ -11,6 +11,8 @@ public class Main {
         a.sound();
         a = new Cat();
 
+        a=new Cat();
+
 // casting
 // == vs .equals
 //        == - for primitives compares values
