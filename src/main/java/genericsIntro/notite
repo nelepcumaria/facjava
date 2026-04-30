@@ -1,0 +1,142 @@
+CAPCANA 1 – „De ce nu merge static cu T?”
+❌ COD GREȘIT
+class MyBox<T> {
+    static T value;   // ❌ eroare
+}
+🧠 DE CE NU MERGE?
+
+👉 static aparține clasei (există o singură dată)
+
+👉 dar T se stabilește la obiect:
+
+MyBox<String>
+MyBox<Integer>
+
+👉 Java nu știe:
+
+value e String sau Integer?
+✅ CONCLUZIE
+NU poți folosi T în câmpuri statice
+🔥 CAPCANA 2 – Metodă generică fără <T>
+❌ GREȘIT
+public static void printTwice(T value) {
+    System.out.println(value);
+}
+🧠 PROBLEMĂ
+
+👉 Java nu știe ce e T
+
+✅ CORECT
+public static <T> void printTwice(T value) {
+    System.out.println(value);
+}
+🔥 REGULĂ
+dacă metoda folosește T → trebuie să scrii <T>
+🔥 CAPCANA 3 – Confuzie între T din clasă și T din metodă
+❌ GREȘIT
+class MyBox<T> {
+
+    public static void print(T value) {   // ❌
+        System.out.println(value);
+    }
+}
+🧠 PROBLEMĂ
+
+👉 metoda este static, dar T aparține clasei
+
+👉 static NU poate folosi T-ul clasei
+
+✅ CORECT (variantă 1)
+class MyBox<T> {
+
+    public void print(T value) {
+        System.out.println(value);
+    }
+}
+✅ CORECT (variantă 2)
+class MyBox<T> {
+
+    public static <T> void print(T value) {
+        System.out.println(value);
+    }
+}
+
+👉 aici T este definit în metodă, nu în clasă
+
+🔥 CAPCANA 4 – List<?> și add()
+❌ GREȘIT
+public static void addSomething(List<?> list) {
+    list.add(10);   // ❌
+}
+🧠 DE CE?
+
+👉 ? = tip necunoscut
+
+👉 Java nu știe dacă lista e:
+
+List<String>
+List<Double>
+✅ CORECT
+public static <T> void addSomething(List<T> list, T value) {
+    list.add(value);
+}
+🔥 CAPCANA 5 – extends vs super
+❌ GREȘIT
+List<? extends Number> list = new ArrayList<Integer>();
+list.add(10);   // ❌
+🧠 DE CE?
+
+👉 extends = doar citire
+
+✅ CORECT
+List<? super Integer> list = new ArrayList<Number>();
+list.add(10);   // ✔
+🔥 CAPCANA 6 – Comparable greșit
+❌ GREȘIT
+public static <T extends Comparable> T max(T a, T b)
+🧠 PROBLEMĂ
+
+👉 lipsește tipul
+
+✅ CORECT
+public static <T extends Comparable<T>> T max(T a, T b)
+🔥 CAPCANA 7 – for-each pe T simplu
+❌ GREȘIT
+public static <T> void print(T value) {
+    for(T x : value) { }   // ❌
+}
+🧠 DE CE?
+
+👉 value nu e colecție
+
+✅ CORECT
+public static <T> void printArray(T[] arr) {
+    for(T x : arr) { }
+}
+🧠 REZUMAT FINAL (SUPER IMPORTANT)
+1. static + T (clasă) → ❌
+2. metodă generică → trebuie <T>
+3. List<?> → nu poți add
+4. extends → citești
+5. super → scrii
+6. Comparable → <T>
+7. for-each → doar pe colecții
+💡 TRUC PENTRU EXAMEN
+
+👉 dacă vezi:
+
+?
+
+gândește:
+
+nu știu tipul → nu pot adăuga
+
+👉 dacă vezi:
+
+extends
+pot citi
+
+👉 dacă vezi:
+
+super
+pot scrie
