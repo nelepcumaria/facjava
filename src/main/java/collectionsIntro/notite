@@ -1,0 +1,66 @@
+Diferența dintre List, Set, Map
+Tip	   Ce păstrează	      Duplicate	Ordine
+List	valori simple	       da	da
+Set	     valori unice	       nu	nu neapărat
+Map  	cheie-valoare	 cheile nu	nu neapărat
+
+
+intre <> ( la generics) pot pune doar obiecte, nu si primitive pt ca generic in java functioneaza
+doar cu referinte la obiecte
+ex valid:
+    List<String> list;
+    List<Integer> numbers;
+    Set<Dog> dogs;
+    Map<String, Integer> map;
+ex invalid:
+    List<int> list;     ❌
+    Set<double> s;      ❌
+    Map<int, String> m; ❌
+
+Lista
+    -ArrayList=lista dinamica
+        ->list=cuvant cheie pt array dinamic
+        ->cand inserezi un element la mijloc, elementele din dreapta se deplaseaza in memorie, indecsii de sschimba pt toate elem din dreapta
+        ->parcurgere mai rapida
+    -LinkedList = colectie formata din noduri legate intre ele
+        -> fiecare nod contine: valoare, referinta catre nod urmator, referinta catre nod anterior
+        -> cand adaugi un element, creezi un nod nou si actualizezi legaturile vecinilor (se modifica doar referintele nodurilor vecine)
+
+
+//collections-liste,seturi,hashmap ele sunt interfete,nu sunt instantiate
+//ca sa instantiem tot cu new
+
+//la arraylist toti indexi se reseteaza la linkedlist doar valoarea din st si dr se modifica
+//parcurgerea e mai rapida pe arraylist
+
+//list.add si list.set fac acelasi lucru
+
+//sortare by default: Collection.sort(list)
+
+//ce se intampla cu obiectele custom? ex:Dog
+//List<Dog> d1=new ArrayList()
+//cu add creez obiectul direct d1.add(new Dog..)
+
+//daca vr sa sortez lista de caini by default va fct?-nu ca nu stie ce sa sorteze
+//trb sa fac supraincarc equals si hashcode
+//pot folosi Comparable-dupa met compareTo(pot oricate vreau) va compara varstele cainilor
+
+//Comparator.comparing-ca e obiect custom nu merge sort direct,ci trb asa
+
+//parcuregre lista obiecete(custom) cu Iterator<Dog> iterator=d1.iterator();
+//are cateva metode -il parcurg cu while
+//hasNext-returneaza bool(verifica pana la ultimul element)
+
+//seturi:
+//se intampla ca am equals si hashcode
+//fara ele accepta duplicate ca nu stie ce sa compare
+//!!pt obiecete custom neaprat equals si hashcode
+//ad add, remove(pt delete),pot face concatenare de seturi
+
+
+//hashmap;e ca dictionarul ca structura de date:adica are cheie si valoare
+//HashMap<String,Integer>hm=new HasMap<>();
+//are add,remove
+//parcurgerea cu Map.Entry
+//entry pt fiecare elem din lista
+//met specifica: entrySet()
