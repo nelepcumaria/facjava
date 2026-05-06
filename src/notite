@@ -1,0 +1,21 @@
+FILE->NEW->PROJECT->MAVEN
+
+in pom.xml adaug:
+
+<dependencies>
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+        <version>2.2.224</version>
+    </dependency>
+</dependencies>
+
+-dupa apas pe butonul Reload Maven
+
+
+var1:instalez H2 manual ca sa ai libraria pe calculator
+seminarul trecut am intrat pe site ul:https://www.h2database.com/html/main.html si am instalat manual 'ALL PLATFORMS' asta ca aveam un proiect simplu(nu Maven,nu aveam pop.xml,
+codul dadea err org.h2.tools.Server does not exist deci nu aveam nicio metoda prin care Java sa stie ce  e H2
+
+
+var2: faci proiect Maven,adaugi in pop.xml,Maven descraca automat
