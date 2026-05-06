@@ -1,0 +1,93 @@
+JDBC = Java Database Connectivity=un translator intre Java si baza de date
+
+ex: tu scrii in Java: select*from students;
+dar baza de date intelege SQL si Java intelege Java=>JDBC face legatura intre ele
+
+imagine:
+
+Java (codul tău)
+      ↓
+   JDBC (translator)
+      ↓
+Baza de date (H2, MySQL etc)
+
+->JDBC trimite comenzi SQL: insert,select,update,insert si primeste rezultate: lista de studenti,randuri,etc
+
+
+H2=baza de date simpla: este scrisa in Java,nu trb instalata separat,merge direct in proiect
+Tipuri de H2:
+a) in-memory(ce am eu acum): exista doar cat ruleaza programul  ->apeste enter,dispare tot
+b)pe disc(mai avansat): salveaza datele permanent
+
+imagine: H2="un Excel ascuns" unde Java salveaza date
+
+
+API: un set de unelte gata facute
+ex: System.out.println() nu stiu cum e implemnetta,doar il folosesti-.asta e API
+
+in cazul meu: JDBC API=clasele astea: CONNECTION,PREPAREDSTATMENT,RESULTSET sunt unelte gata facute pt DB
+
+ ->pe scurt: API=functii pe care le folosesti fara sa le construiesti tu
+
+
+ MAVEN
+ codul meu are: import org.h2.tools.Server; dar Java nu stie ce e asta pt ca nu ai libraria H2 instalata
+
+ Solutia(Maven):  Maven=un manager de librarii
+ -Maven intra pe internet descarca H2,o pune in proiect
+
+ ->pe scurt: Maven=aplicatie care iti aduce librarii automate
+
+
+ pom.xml: e un fisier de configurare(lista librariilor)
+   in el spui: ce libarrii vrei(H2,MySql),ce versiune Java ai,numele proiectului)
+
+
+
+   Legatura intre ele: tu scrii java,JDBC trimite SQL,H2 stocheaza date,Maven iti aduce H2 in proiect
+
+
+
+
+
+-> API din JDK pentru comunicare cu baze de date
+-> un set de clase și interfețe
+-> îți permite să vorbești cu o bază de date din cod Java
+-> ava trimite comenzi SQL către baza de date și primește rezultate înapoi
+-> e "puntea" dintre Java și orice bază de date (MySQL, PostgreSQL, H2, Oracle, etc.)
+-> scrii mereu același cod JDBC, indiferent de baza de date
+
+H2 = baza de date scrisa in Java
+-> poate rula in-memory — adică nu salvează nimic pe disc, totul există doar în RAM cât timp rulează programul
+
+Maven = un tool de build și management al dependențelor
+-> pom.xml e fișierul de configurare al Maven — Project Object Model. Acolo declari: ce dependențe ai, ce versiune de Java folosești, cum se numește proiectul, etc.
+-> și Maven descarcă automat acea librărie(driver) de pe internet (de pe Maven Central Repository) și o pune la dispoziția proiectului
+
+
+
+--task
+
+sa schimbam baza de date cu altceva de ex oracle database,iar sql developer e doar programul/aplicatia prin care o vezi
+adica sql developer=interfata/program de lucru
+      oracle database=baza de data propriu-zisa
+
+      e ca la H2: H2 Console=interfata si H2 Database=baza
+ pt varianta cu sql develeoper am nev de : 1. o baza oracle instalata/locala sau acces la una de la facultate
+                                           2. user+parola
+                                           3. URL de conecatre
+                                           4.in pom.xml,dependenta pt driver Oracle,nu H2
+
+=>nu alegi "SQL Developer" ca baza de date.Alegi Oracle DataBase,iar SQL Developer e doar programul prin care o vezi
+
+
+
+-notite sem 10:30 APRILIE
+trb sa stocam informatiile
+java se poate conecta la mai multe bd si non-relationale
+Java=>BD(SQL):facem asta ca sa persistam datele
+pt a ne conecta la bd avem nevoie URL-e locatia bazei de date si mai am nev de user si de o parola ca nu oricine se poate conecta la bd
+o sa fac in java o metoda: 'select * from students;'  dar java nu stie sql dar stie ca poate pune asta intr un string si prin intermediul JDBC sa trimita acest query spre bd
+dar trb sa fie capabil sa primeasca si un rezultat,iar el va intra intr un obiect (array)ResultSet
+
+Hibermate-layere de abstractizare,clase de tip entitate care sa faca el query
