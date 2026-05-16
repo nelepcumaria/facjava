@@ -1,0 +1,35 @@
+Reflection:
+concept puternic,nu f des utilizat
+conceptele de spring se lovesc de acest alg
+Spring-Depenedency Injection: ne ajuta sa pornim invers,nu mai cream noi obiectele ci ni le creaza Spring prin niste chestii numite "Beans"-se autoinjecteaza
+la inceputul programului
+      -JoC(inversion of control)
+
+
+Reflection: la run time nu stiu ce contine programul:
+    class:Student,String name,Integer age
+
+in loc de new Student vr sa intreb ce e  Student in timpul runtime: ce reprezinta acest Student,pot afla toate aceste detalii in timpul Runtime-asta face Reflection
+
+
+
+
+Threads:
+pornesc mai multe fire de executie,care fac chestii paralele(pot sa fac mai multe activitati in acelasi timp)
+-am mai multe fire de eexcutie in acelasi timp
+-fie extindem cls Thread
+-fie implemnetam interfata runtime
+-2 thread uri separate care ruleaza separat care vor numara de la 1 la 5,unul fiind mai incet (B),pornesc random deci poate si A sa fie mai incet
+-le apelam cu start dupa ce le instantiem
+-acceseraea resurselor
+-thread uri pot accesa o resursa sau mai multe
+daca am 3 care vor sa accesez resursa: int++(contor)
+folosim metode synchronize care sa ajute ,desi stiu ca by default theread urile vor incerca sa se calce in picioeare(si o sa imi dea val random)
+->pot sa le dau join ca sa ajung la rezultatul dorit fiecare thread va astepta unul dupa altu,dar resursele trb sa fie sincronizate
+
+
+
+
+
+
+

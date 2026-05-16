@@ -1,0 +1,128 @@
+Ce ai tu acolo este un singur fișier Java (ReflectionDemo.java) în care sunt puse mai
+ multe lucruri: o adnotare Info, o clasă Person și clasa principală ReflectionDemo,
+  unde se rulează tot seminarul. Codul tău face exemple de reflection, adică Java se uită
+  la clase, câmpuri, constructori și metode în timpul rulării programului, nu doar când scrii codul.
+
+
+1. Ce înseamnă Reflection, pe românește: in mod normal, tu lucrezi așa:
+
+Person p = new Person("Alice", 30);
+p.sayHello();
+
+Adică știi deja clasa, știi metoda, știi constructorul.
+
+Cu reflection, faci altfel:
+
+Class<?> personClass = Person.class;
+
+Adică îi spui Java-ului:
+
+„Ia clasa Person și lasă-mă să aflu informații despre ea: ce atribute are, ce metode are,
+ce constructori are, dacă are adnotări, chiar și ce metode private are.”
+
+Reflection = Java își inspectează propriul cod în timpul rulării.
+
+
+
+De ce tot codul este în try-catch
+try {
+   ...
+} catch (Exception e) {
+   e.printStackTrace();
+}
+
+Reflection poate da multe erori:
+
+cauți un câmp care nu există;
+cauți o metodă care nu există;
+dai parametri greșiți;
+constructorul nu există;
+metoda e private și nu ai pus setAccessible(true).
+
+De aceea totul este pus în try-catch. Dacă apare eroare, se afișează în consolă.
+
+
+
+Ce trebuie să reții pentru exerciții
+
+Cele mai importante clase din reflection sunt:
+
+Class<?>
+Field
+Method
+Constructor
+
+Pe scurt:
+
+Class<?> = clasa analizată
+Field = atribut
+Method = metodă
+Constructor = constructor
+
+Cele mai importante metode:
+
+Person.class
+getName()
+getDeclaredFields()
+getDeclaredMethods()
+getDeclaredConstructors()
+getConstructor(...)
+newInstance(...)
+getMethod(...)
+invoke(...)
+getDeclaredField(...)
+setAccessible(true)
+get(...)
+set(...)
+
+
+
+Mini schemă de învățat
+
+Dacă vrei informații despre clasă:
+
+Class<?> cls = Person.class;
+System.out.println(cls.getName());
+
+Dacă vrei câmpuri: Field[] fields = cls.getDeclaredFields();
+
+Dacă vrei metode: Method[] methods = cls.getDeclaredMethods();
+
+Dacă vrei constructori: Constructor<?>[] constructors = cls.getDeclaredConstructors();
+
+Dacă vrei să creezi obiect:
+
+Constructor<?> c = cls.getConstructor(String.class, int.class);
+Object obj = c.newInstance("Alice", 30);
+
+Dacă vrei să chemi metodă:
+
+Method m = cls.getMethod("sayHello");
+m.invoke(obj);
+
+Dacă vrei câmp privat:
+
+Field f = cls.getDeclaredField("name");
+f.setAccessible(true);
+f.set(obj, "Charlie");
+
+
+
+Cel mai simplu mod de a înțelege tot seminarul
+
+Profesorul vrea să arate că Java poate face 3 lucruri mari cu reflection:
+
+Să inspecteze o clasă
+nume clasă
+câmpuri
+metode
+constructori
+adnotări
+Să creeze obiecte dinamic
+fără să scrii direct new Person(...)
+Să acceseze/apelze lucruri private
+câmpuri private
+metode private
+
+Reflection este foarte puternic, dar nu îl folosești zilnic în cod simplu. Apare în framework-uri, librării, Spring, Hibernate, JUnit, serializare JSON etc.
+ De exemplu, când un framework îți citește automat câmpurile unei clase sau îți creează automat obiecte, de multe ori folosește reflection.
