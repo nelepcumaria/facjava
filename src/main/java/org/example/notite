@@ -1,0 +1,210 @@
+Și problema asta e foarte asemănătoare cu cea de la bursă, doar că aici apar în plus:
+JSON
+socket/client-server
+mai multă prelucrare pe colecții
+
+1. Despre ce este problema?
+Tema: facturi de întreținere.
+Avem facturi precum:Gaze naturale,Apa caldă,Căldură,Gunoi
+Fiecare are: denumire,tip repartizare,valoare
+Exact clasa ta Factura.
+
+2. Ce este scris manual și ce apare automat?
+SCRIS MANUAL:
+*Fișierul TXT-intretinere_facturi.txt    Asta e introdus manual de profesor/colegă.
+Tu NU îl creezi din cod. Conține date brute: Gaze naturale,persoane,10  Apa calda,persoane,800
+*Clasa Factura-Ai scris-o manual.
+
+*JSON-ul? AICI e important. -intretineri.json NU este scris manual. El este GENERAT DIN COD.
+Adică: citești TXT; creezi obiecte Factura; apoi le scrii în JSON.
+*intretinere_noua.txt  La fel: este creat automat de cod. Conține doar anumite facturi: Factura{...}
+
+*intretinere_db   La fel ca bursa.bd.  SQLite îl creează automat.
+
+
+CERINȚE DEDUSE
+
+1.Citiți facturile din fișierul: intretinere_facturi.txt și salvați-le într-o colecție.
+
+2.Afișați lista facturilor.
+
+3.Scrieți în fișierul: intretinere_noua.txt  facturile cu valoare mai mică de 500.
+(De aia în fișier nu apare „Apa caldă” — are 800)
+
+4.Afișați numărul facturilor pentru fiecare tip de repartizare:
+persoane,suprafață, apartament
+
+5. Scrieți facturile într-un fișier JSON.
+
+6. Citiți facturile din JSON.
+
+7. Salvați facturile într-o bază de date SQLite.
+
+8. Afișați toate facturile din baza de date.
+
+9. Afișați valoarea totală pentru fiecare tip de repartizare.
+Ex: persoane -> 810, suprafata -> 300, apartament -> 100
+
+10. (mai avansat) Client-server cu socket.
+Asta:
+Socket
+ServerSocket
+
+
+Cum lucrăm noi? Exact ca data trecută:
+
+PASUL 1 Faci: clasa Factura, citire TXT, ArrayList<Factura>  Asta deja știi.
+
+PASUL 2 Faci: scriere în alt TXT  Foarte asemănător cu simboluri.csv.
+
+PASUL 3 Faci: JSON  Aici înveți ceva nou.
+
+PASUL 4 Faci: SQLite  Exact ca la bursă.
+
+PASUL 5 Faci: totaluri cu HashMap   Exact aceeași logică de la: AAPL -> 2
+
+Ce e important să observi? Problemele astea sunt aproape toate construite la fel.
+Profesorul doar schimbă: tema,numele claselor, tipurile de calcule
+Dar structura rămâne: TXT -> ArrayList -> prelucrări -> TXT/CSV -> JSON -> SQLite
+
+
+Json e un format de text in care datele arata asa:
+
+[
+  {
+    "denumire": "Gaze naturale",
+    "repartizare": "persoane",
+    "valoare": 10.0
+  }
+]
+
+Adică:
+
+{ } = un obiect
+[ ] = o listă de obiecte
+"denumire" = numele câmpului
+"Gaze naturale" = valoarea
+
+Pentru cerința ta, trebuie să transformi lista ta de Factura într-un fișier intretineri.json.
+
+Pasul 1 — adaugă dependența JSON în pom.xml
+
+În pom.xml, la <dependencies>, adaugă:
+
+<dependency>
+    <groupId>org.json</groupId>
+    <artifactId>json</artifactId>
+    <version>20240303</version>
+</dependency>
+
+Apoi apeși Load Maven Changes.
+
+Pasul 2 — adaugă importurile în Main
+
+Sus, lângă importuri, pui:
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+ex6)
+Tu: citești datele din fișierul JSON
+și: le transformi înapoi în obiecte Factura
+apoi:  le afișezi în consolă.
+
+Practic exercițiul demonstrează că: Java -> JSON  și apoi: JSON -> Java
+Fluxul complet
+EX5
+Tu ai făcut:
+ArrayList<Factura>
+↓
+JSON
+
+EX6
+Acum faci invers:
+JSON
+↓
+Factura
+↓
+afișare
+Deci DA
+
+Scopul este:
+
+să demonstrezi că poți citi JSON-ul;
+și că datele din el sunt corecte.
+
+
+
+diferenta fata de citirea txt:
+
+TXT
+Fișier: Gaze naturale,persoane,10
+Tu: citești linia;  faci split(",");  spargi textul manual.
+
+JSON
+Fișier:
+{
+  "denumire":"Gaze naturale",
+  "valoare":10
+}
+
+Aici: JSON-ul este deja structurat. Nu mai faci: split(",")
+pentru că: JSON știe deja ce înseamnă: denumire, repartizare, valoare
+De asta faci: obj.getString("denumire") adică: “dă-mi valoarea câmpului denumire”.
+
+
+Uite paralela REALĂ
+TXT
+String[] valori = linie.split(",");
+String denumire = valori[0];
+
+JSON
+String denumire = obj.getString("denumire");
+
+Observi ideea? În ambele: extragi datele și creezi obiectul.
+Doar metoda diferă: TXT → split      JSON → getString/getDouble
+
+
+ex10)
+Ce este ideea de client-server?
+Gândește-te așa: Client = cel care cere informația   Server = cel care răspunde
+Exact ca: telefon ↔ WhatsApp server, browser ↔ Google, Instagram ↔ server Instagram
+
+in java: ServerSocket=serverul adica "stau si astept conexiuni"
+         Socket=conexiunea dintre client si server adica "tunelul" prin care comunica
+
+În problema ta:
+Clientul: trimite o denumire de factură. Ex: Apa calda
+Serverul: caută factura;  trimite răspuns.
+
+Din codul colegei:
+Clientul face: Socket socket = new Socket("localhost",1234); adică: se conectează la server.
+Apoi: out.println(denumire);  trimite textul către server.
+Apoi: String raspuns = in.readLine(); primește răspunsul.
+
+*Ce trebuie probabil să faci
+  Cerința probabilă este ceva de genul:
+  Creați o aplicație client-server.
+  Clientul trimite denumirea unei facturi.
+  Serverul returnează informațiile despre factura respectivă.
+
+Profesorul probabil vrea doar:
+să pornești serverul;   clientul să trimită un text;  serverul să răspundă.
+
+cum rulezi
+p1) rulez SimpleServer si apare Server started..
+p2) rulezi:Client
+p3)scrii: Apa calda
+p4) clientul trimite mesajul la server
+p5)serverul raspunde: Factura gasita: Apaa calda
+
+
+Ce trebuie să înțelegi logic
+-ServerSocket: ServerSocket serverSocket = new ServerSocket(1234);  deschide “ușa serverului”.
+-1234: port(adică “numărul ușii”).
+-accept(): Socket socket = serverSocket.accept(); =“aștept client”. programul stă blocat până vine clientul.
+-Socket: Socket socket = new Socket("localhost",1234); =clientul se conectează.
+-localhost= calculatorul tău.
+Adică: serverul și clientul sunt pe același PC.
+-PrintWriter: out.println(...)=trimit mesaj.
+-BufferedReader: in.readLine()=primesc mesaj.

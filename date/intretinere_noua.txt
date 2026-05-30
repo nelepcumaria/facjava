@@ -1,0 +1,3 @@
+Factura{denumire='Gaze naturale', repartizare='persoane', valoare=10.0}
+Factura{denumire='Caldura', repartizare='suprafata', valoare=300.0}
+Factura{denumire='Gunoi', repartizare='apartament', valoare=100.0}
